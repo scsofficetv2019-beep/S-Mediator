@@ -1,0 +1,6 @@
+{
+  "name": "S Mediator",
+  "description": "Fast media downloader, in-app media sniffer browser, file manager, and classic gesture-driven video player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
