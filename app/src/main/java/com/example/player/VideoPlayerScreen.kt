@@ -277,6 +277,7 @@ fun VideoPlayerScreen(
                 initialSavedPosMs > 3000L && (dur <= 0L || initialSavedPosMs < dur - 3000L)
             ) {
                 resumeHandled = true
+                if (player.isPlaying || player.currentPosition > 1500L) return
                 when (resumeBehavior) {
                     ResumeBehavior.RESUME -> {
                         player.seekTo(initialSavedPosMs)

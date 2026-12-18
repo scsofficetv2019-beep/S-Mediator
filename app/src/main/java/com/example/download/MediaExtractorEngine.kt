@@ -188,6 +188,7 @@ class MediaExtractorEngine(private val client: OkHttpClient) {
         }
 
         if (videoId != null) {
+            NewPipeYoutube.extract(client, url)?.let { return it }
             val videoMedia = fetchYouTubeVideoStreams(url, videoId)
             if (listId != null) {
                 val pl = fetchYouTubePlaylist("https://www.youtube.com/playlist?list=$listId", listId)

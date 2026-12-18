@@ -1,5 +1,11 @@
 name: Build APK
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -10,5 +16,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: test -f debug.keystore || keytool -genkeypair -keystore debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -validity 10000 -dname CN=Debug
       - run: bash ./gradlew assembleDebug
+      - run: cp app/build/outputs/apk/debug/*.apk FluxPlay-${{ github.ref_name }}.apk
       - uses: actions/upload-artifact@v4
-        with: { name: FluxPlay-apk, path: app/build/outputs/apk/debug/*.apk }
+        with: { name: FluxPlay-apk, path: FluxPlay-*.apk }
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with: { files: FluxPlay-*.apk, generate_release_notes: true }

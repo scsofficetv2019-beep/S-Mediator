@@ -11,3 +11,8 @@
 -keep class com.example.data.model.** { *; }
 -dontwarn okhttp3.**
 -dontwarn okio.**
+
+-keep class org.schabi.newpipe.extractor.** { *; }
+-dontwarn org.mozilla.javascript.**
+-dontwarn java.beans.**
+-dontwarn javax.script.**
